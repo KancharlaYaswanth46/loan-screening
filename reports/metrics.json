@@ -1,0 +1,222 @@
+{
+  "steps": {
+    "Approved or denied applications": 11610,
+    "Personal loans on 1-4 unit homes": 10505,
+    "Complete applications": 9795
+  },
+  "approval_rate": 0.7825421133231241,
+  "n_train": 7836,
+  "n_test": 1959,
+  "selected": "Random Forest",
+  "models": {
+    "Logistic Regression": {
+      "params": {
+        "C": 1
+      },
+      "threshold": 0.8300000000000005,
+      "cv_auc": 0.8336978297711315,
+      "cv_auc_std": 0.00819974273738879,
+      "cv_balanced_accuracy": 0.7597743998235991,
+      "test": {
+        "roc_auc": 0.8336579599361773,
+        "accuracy": 0.733027054619704,
+        "balanced_accuracy": 0.7548349457475446,
+        "approved_found": 0.7162426614481409,
+        "denied_found": 0.7934272300469484,
+        "confusion": [
+          [
+            338,
+            88
+          ],
+          [
+            435,
+            1098
+          ]
+        ]
+      }
+    },
+    "Random Forest": {
+      "params": {
+        "max_features": 0.3,
+        "min_samples_leaf": 10
+      },
+      "threshold": 0.7400000000000004,
+      "cv_auc": 0.8731722353818085,
+      "cv_auc_std": 0.011250736831082934,
+      "cv_balanced_accuracy": 0.7906680953299707,
+      "test": {
+        "roc_auc": 0.8651773655632424,
+        "accuracy": 0.809086268504339,
+        "balanced_accuracy": 0.7941094052901886,
+        "approved_found": 0.8206131767775603,
+        "denied_found": 0.7676056338028169,
+        "confusion": [
+          [
+            327,
+            99
+          ],
+          [
+            275,
+            1258
+          ]
+        ]
+      }
+    },
+    "XGBoost": {
+      "params": {
+        "max_depth": 4,
+        "min_child_weight": 10
+      },
+      "threshold": 0.8200000000000005,
+      "cv_auc": 0.8730410395440595,
+      "cv_auc_std": 0.010087150814583855,
+      "cv_balanced_accuracy": 0.793675293771763,
+      "test": {
+        "roc_auc": 0.8713988650318961,
+        "accuracy": 0.776416539050536,
+        "balanced_accuracy": 0.7876436702406218,
+        "approved_found": 0.7677756033920418,
+        "denied_found": 0.8075117370892019,
+        "confusion": [
+          [
+            344,
+            82
+          ],
+          [
+            356,
+            1177
+          ]
+        ]
+      }
+    }
+  },
+  "fairness": {
+    "original": {
+      "scores": {
+        "roc_auc": 0.8651773655632424,
+        "accuracy": 0.809086268504339,
+        "balanced_accuracy": 0.7941094052901886,
+        "approved_found": 0.8206131767775603,
+        "denied_found": 0.7676056338028169,
+        "confusion": [
+          [
+            327,
+            99
+          ],
+          [
+            275,
+            1258
+          ]
+        ]
+      },
+      "audit": [
+        {
+          "group": "Black or African American",
+          "reference": "White",
+          "n_group": 570,
+          "n_reference": 821,
+          "actual_rate_group": 0.6666666666666666,
+          "actual_rate_reference": 0.8733252131546894,
+          "model_rate_group": 0.5017543859649123,
+          "model_rate_reference": 0.8099878197320342,
+          "impact_ratio": 0.6194591742514179,
+          "opportunity_gap": -0.2263451515818835,
+          "gap_low": -0.27682127274284957,
+          "gap_high": -0.17332809526562556
+        },
+        {
+          "group": "Asian",
+          "reference": "White",
+          "n_group": 92,
+          "n_reference": 821,
+          "actual_rate_group": 0.782608695652174,
+          "actual_rate_reference": 0.8733252131546894,
+          "model_rate_group": 0.782608695652174,
+          "model_rate_reference": 0.8099878197320342,
+          "impact_ratio": 0.9661981039555411,
+          "opportunity_gap": 0.004649000464900022,
+          "gap_low": -0.081942219771813,
+          "gap_high": 0.077293106337224
+        },
+        {
+          "group": "Female",
+          "reference": "Male",
+          "n_group": 655,
+          "n_reference": 593,
+          "actual_rate_group": 0.7648854961832061,
+          "actual_rate_reference": 0.7419898819561551,
+          "model_rate_group": 0.6290076335877862,
+          "model_rate_reference": 0.6559865092748736,
+          "impact_ratio": 0.9588728193253399,
+          "opportunity_gap": -0.059145345672291794,
+          "gap_low": -0.11348482552619686,
+          "gap_high": -0.0023984239906066464
+        }
+      ]
+    },
+    "reweighed": {
+      "threshold": 0.7700000000000005,
+      "scores": {
+        "roc_auc": 0.86383445268261,
+        "accuracy": 0.7917304747320061,
+        "balanced_accuracy": 0.7898004465147046,
+        "approved_found": 0.7932159165035877,
+        "denied_found": 0.7863849765258216,
+        "confusion": [
+          [
+            335,
+            91
+          ],
+          [
+            317,
+            1216
+          ]
+        ]
+      },
+      "audit": [
+        {
+          "group": "Black or African American",
+          "reference": "White",
+          "n_group": 570,
+          "n_reference": 821,
+          "actual_rate_group": 0.6666666666666666,
+          "actual_rate_reference": 0.8733252131546894,
+          "model_rate_group": 0.49473684210526314,
+          "model_rate_reference": 0.7722289890377588,
+          "impact_ratio": 0.6406608002656483,
+          "opportunity_gap": -0.19255670557145999,
+          "gap_low": -0.24179592743117304,
+          "gap_high": -0.140343717487588
+        },
+        {
+          "group": "Asian",
+          "reference": "White",
+          "n_group": 92,
+          "n_reference": 821,
+          "actual_rate_group": 0.782608695652174,
+          "actual_rate_reference": 0.8733252131546894,
+          "model_rate_group": 0.7608695652173914,
+          "model_rate_reference": 0.7722289890377588,
+          "impact_ratio": 0.9852900836647923,
+          "opportunity_gap": 0.015922826592282724,
+          "gap_low": -0.08063332129352459,
+          "gap_high": 0.09877084084403023
+        },
+        {
+          "group": "Female",
+          "reference": "Male",
+          "n_group": 655,
+          "n_reference": 593,
+          "actual_rate_group": 0.7648854961832061,
+          "actual_rate_reference": 0.7419898819561551,
+          "model_rate_group": 0.6274809160305344,
+          "model_rate_reference": 0.6340640809443507,
+          "impact_ratio": 0.98961750852688,
+          "opportunity_gap": -0.04068680820177828,
+          "gap_low": -0.09478933835475953,
+          "gap_high": 0.014804595098432832
+        }
+      ]
+    }
+  }
+}
