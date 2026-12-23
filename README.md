@@ -1,5 +1,7 @@
 # Loan Screening Application
 
+**Live app:** https://loan-screening-hmda.streamlit.app
+
 Predicts whether a home loan application is approved, using real 2023 decisions from
 Washington DC, and audits the model for racial and gender bias. Includes a Streamlit app.
 
